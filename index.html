@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hongyu Yang, undergraduate at Huazhong Agricultural University. Research interests include AI virtual cells, biomolecular interactions, and molecular generation.">
+  <title>Hongyu Yang | Computational Biology</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="illustration.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#about">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand">Hongyu Yang<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#figures">Figures</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="https://github.com/hongyuyang224-sudo" class="github">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="profile" id="about" aria-labelledby="name">
+      <div class="portrait">
+        <img src="portrait.jpg" id="portrait" alt="Hongyu Yang" width="1254" height="1254">
+      </div>
+      <div class="intro">
+        <div class="identity">
+          <h1 id="name">Hongyu Yang</h1>
+          <p class="affiliation">Huazhong Agricultural University</p>
+          <p class="role">Fourth-year undergraduate</p>
+        </div>
+        <p class="bio">I study how RNA interacts with small molecules and proteins. I use machine learning to predict which molecules bind to RNA and to design RNA aptamers for specific proteins.</p>
+      </div>
+    </section>
+
+    <section id="figures" aria-labelledby="figure-heading">
+      <div class="gallery-head">
+        <h2 id="figure-heading">Research figures</h2>
+        <div class="controls" hidden>
+          <button id="prev" aria-label="Previous figure" aria-controls="deck"></button>
+          <span id="counter" aria-hidden="true"></span>
+          <button id="next" aria-label="Next figure" aria-controls="deck"></button>
+        </div>
+      </div>
+      <div class="deck" id="deck">
+        <figure data-position="front">
+          <img src="rna.jpg" width="1200" height="800" draggable="false" alt="Conceptual model of folded RNA, with paired bases along the helical stems.">
+          <figcaption>
+            <span>Concept sketch</span>
+            <strong>RNA structure</strong>
+            <p>As RNA folds, bases far apart in the sequence can meet to form a binding pocket.</p>
+          </figcaption>
+        </figure>
+        <figure data-position="right" aria-hidden="true">
+          <canvas id="architecture" width="1200" height="800" role="img" aria-label="RNA and small molecule encoders feed into a shared interaction model."></canvas>
+          <figcaption>
+            <span>Concept sketch</span>
+            <strong>Interaction prediction</strong>
+            <p>A model combines features of an RNA molecule and a potential binding partner to score their interaction.</p>
+          </figcaption>
+        </figure>
+        <figure data-position="left" aria-hidden="true">
+          <img src="cell.jpg" width="1200" height="800" draggable="false" alt="Illustration of a cell showing the nucleus and surrounding organelles.">
+          <figcaption>
+            <span>Concept sketch</span>
+            <strong>Cell organization</strong>
+            <p>Where molecules meet inside a cell can shape how the cell responds to a change in its environment.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="sr-only" id="slide-status" role="status"></p>
+    </section>
+
+    <section id="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research interests</h2>
+      <div class="entries">
+        <article>
+          <h3>AI Virtual Cells <small>(AIVC)</small></h3>
+          <p>How can a virtual cell predict the effect of a perturbation? I’m interested in linking molecular changes to shifts in cell state.</p>
+        </article>
+        <article>
+          <h3>Biomolecular Interactions</h3>
+          <p>I study how the way a model represents RNA and small molecules affects its ability to predict which pairs bind.</p>
+        </article>
+        <article>
+          <h3>Molecular Generation</h3>
+          <p>I use a target protein to guide RNA sequence generation, then rank candidate aptamers for experimental testing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="papers-heading">
+      <h2 id="papers-heading">Publications</h2>
+      <div class="paper-list"></div>
+      <p class="pending">Papers will appear here after publication.</p>
+      <!-- Add published work to .paper-list in reverse chronological order. -->
+      <template id="publication-entry">
+        <article class="paper">
+          <img class="paper-image" alt="" loading="lazy">
+          <div class="citation">
+            <p class="paper-meta"><time></time><span class="venue"></span></p>
+            <h3><a class="paper-title"></a></h3>
+            <p class="authors"></p>
+          </div>
+        </article>
+      </template>
+    </section>
+  </main>
+  <footer><div class="wrap">© Hongyu Yang</div></footer>
+</body>
+</html>

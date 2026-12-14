@@ -1,0 +1,191 @@
+:root {
+  color-scheme: light;
+  --navy: #102e53;
+  --blue: #1c5898;
+  --gold: #d39534;
+  --ink: #24354a;
+  --muted: #526277;
+  --line: #dce3ea;
+  --serif: "Baskervville", "Georgia", "Times New Roman", serif;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 1.4rem }
+body {
+  margin: 0;
+  background: white;
+  color: var(--ink);
+  font: 1rem/1.65 "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(1060px, 88%); margin-inline: auto }
+h1, h2, h3, p, figure { margin: 0 }
+h1, h2, figcaption strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--navy);
+  letter-spacing: -.035em;
+}
+h1 { font-size: clamp(2.9rem, 5.2vw, 4.6rem) }
+h2 { font-size: clamp(2rem, 3vw, 2.6rem) }
+h3 { color: var(--navy); font-size: 1.15rem; line-height: 1.45; font-weight: 600 }
+a { color: var(--blue); text-underline-offset: .25em }
+a:focus-visible, button:focus-visible, .deck:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+}
+.skip { position: absolute; left: 1rem; top: -6rem; background: white; padding: .4rem }
+.skip:focus { top: .5rem }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+header { border-bottom: 1px solid var(--line) }
+.bar, .gallery-head, .controls, nav { display: flex; align-items: center }
+.bar, .gallery-head { justify-content: space-between; gap: .8rem }
+.bar { min-height: 76px }
+header a { text-decoration: none; color: var(--ink) }
+.brand { color: var(--navy); font: bold 1.45rem var(--serif); letter-spacing: -.04em }
+.brand span { color: var(--gold) }
+nav { gap: clamp(1.2rem, 2.8vw, 2.5rem); font-size: .96rem; font-weight: 500 }
+nav a:hover, nav a:focus-visible { color: var(--blue); text-decoration: underline; text-decoration-color: var(--gold) }
+.github { border-left: 1px solid var(--line); padding-left: clamp(1rem, 2.8vw, 2.5rem); color: var(--blue) }
+
+section { padding-block: clamp(2.3rem, 4vw, 3.8rem) }
+section + section { border-top: 1px solid var(--line) }
+.profile {
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  gap: 7%;
+  align-items: center;
+  padding-block: clamp(2.7rem, 5.3vw, 5rem);
+}
+.portrait { padding: 6px; box-shadow: 0 6px 26px #142c4614, 0 0 0 1px #e4e8ec }
+#portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover }
+.identity { border-inline-start: 3px solid var(--blue); padding-left: clamp(1rem,2vw,1.8rem) }
+.affiliation { margin: .65rem 0 .1rem; font-size: clamp(1.12rem,1.7vw,1.42rem); line-height: 1.4 }
+.role { color: var(--muted); font-size: 1.05rem }
+.bio { max-width: 58ch; margin-top: 1.55rem; font-size: clamp(1rem,1.38vw,1.15rem); line-height: 1.75 }
+
+.controls { gap: .95rem }
+.controls[hidden] { display: none }
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #bdcad8;
+  border-radius: 50%;
+  background: white;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.controls button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: translateX(-2px) rotate(45deg);
+}
+.controls #prev::before { transform: translateX(2px) rotate(-135deg) }
+.controls button:hover { background: var(--navy); border-color: var(--navy); color: white }
+#counter { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums }
+.deck {
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  margin: clamp(1.7rem,3vw,2.6rem) auto .55rem;
+  width: 86%;
+  display: grid;
+  user-select: none;
+}
+.deck figure {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-columns: 51% 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 3% 5%;
+  background: white;
+  border: 1px solid #d4dee8;
+  border-radius: 7px;
+  box-shadow: 0 6px 22px #1127470b;
+  transition: transform .45s ease, opacity .35s ease;
+}
+.deck canvas, .deck img { display: block; width: 100%; height: auto; object-fit: contain; min-width: 0 }
+.deck [data-position=front] { z-index: 3 }
+.deck [data-position=right] { z-index: 2; transform: translateX(11%) scale(.915) rotate(2.5deg); cursor: pointer }
+.deck [data-position=left] { z-index: 1; transform: translateX(-11%) scale(.915) rotate(-2.5deg); cursor: pointer }
+.deck [data-position=back] { opacity: 0; transform: scale(.8); pointer-events: none }
+.deck [aria-hidden=true] > * { opacity: .22 }
+.deck figure > * { transition: opacity .32s ease }
+.deck:has(> figure:only-child) { width: 100%; touch-action: auto }
+figcaption span {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .78rem;
+  letter-spacing: .11em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+figcaption span::before { content: ""; width: 1.55rem; height: 2px; background: var(--gold) }
+figcaption strong { display: block; margin-block: .6rem .8rem; font-size: clamp(1.65rem,2.4vw,2.15rem) }
+figcaption p, .entries p, .authors, .pending { color: var(--muted) }
+
+.entries { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 2rem; gap: 3% }
+.entries article + article { border-left: 1px solid var(--line); padding-left: 9% }
+.entries p { margin-top: .6rem }
+h3 small { font-size: .9em; font-weight: normal }
+#papers-heading { margin-bottom: 1.2rem }
+.paper { display: grid; grid-template-columns: minmax(120px,21%) 1fr; align-items: center; gap: 1.5rem; padding-block: 1.25rem }
+.paper + .paper { border-top: 1px solid var(--line) }
+.paper-image { width: 100%; aspect-ratio: 16/10; object-fit: contain }
+.paper:not(:has(.paper-image[src])) { grid-template-columns: 1fr }
+.paper-image:not([src]), .paper-list:has(.paper) + .pending { display: none }
+.paper-meta { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-bottom: .25rem; color: var(--muted); font-size: .9rem }
+.venue { color: var(--ink); font-weight: 600 }
+.paper-title { text-decoration: none }
+.paper-title:hover { text-decoration: underline }
+.authors { margin-top: .3rem }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; padding-block: 1.45rem }
+@media (max-width: 860px) {
+  .profile { grid-template-columns: 29% 1fr; gap: 5% }
+  .entries { grid-template-columns: 1fr; gap: 1.5rem }
+  .entries article + article { border: 0; padding: 0 }
+  .deck figure { grid-template-columns: 44% 1fr }
+}
+@media (max-width: 700px) {
+  .wrap { width: 90% }
+  .bar { flex-direction: column; align-items: start; padding-block: 1rem; gap: .55rem }
+  nav { width: 100%; justify-content: space-between; gap: .4rem; font-size: .89rem }
+  .github { padding-left: 0; border: 0 }
+  .profile { padding-block: 2rem; grid-template-columns: 30% 1fr; gap: 1.25rem 5% }
+  .intro { display: contents }
+  .identity { border-left-width: 2px; padding-left: .85rem }
+  h1 { font-size: clamp(1.9rem,7.4vw,2.95rem) }
+  .affiliation { margin-top: .45rem; font-size: 1.02rem }
+  .role { font-size: .9rem; line-height: 1.4 }
+  .portrait { padding: 3px }
+  .bio { grid-column: 1/-1; margin: 0; max-width: none }
+  h2 { font-size: clamp(1.6rem,6.25vw,2rem) }
+  .controls { gap: .5rem }
+  .controls button { width: 34px; height: 34px }
+  .deck { width: 90%; margin-top: 1.6rem }
+  .deck figure { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: .65rem; padding: 1rem 1.2rem 1.35rem }
+  .deck img, .deck canvas { max-width: 320px; margin-inline: auto }
+  .deck [data-position=left] { transform: translateX(-7%) scale(.93) rotate(-2deg) }
+  .deck [data-position=right] { transform: translateX(7%) scale(.93) rotate(2deg) }
+  figcaption strong { margin-block: .4rem .55rem }
+  .paper { grid-template-columns: 1fr; gap: .65rem }
+  .paper-image { max-width: 240px }
+}
+@media (max-width: 380px) {
+  nav { flex-wrap: wrap; column-gap: .7rem }
+  .controls { gap: .32rem }
+  .controls button { width: 31px; height: 31px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .deck figure, .deck figure > *, .controls button { transition: none }
+}
